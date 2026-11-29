@@ -4,9 +4,8 @@
  const leagues=Object.freeze({
   '4328':{key:'epl',name:'Premier League',short:'EPL',apiId:39,sportsId:'4328',url:'https://www.premierleague.com/en/fixtures'},
   '4480':{key:'ucl',name:'UEFA Champions League',short:'UCL',apiId:2,sportsId:'4480',url:'https://www.uefa.com/uefachampionsleague/fixtures-results/'},
-  // The previous site used 4792, but its TheSportsDB coverage was not verified.
-  // Preserve the filter identity without fetching an unverified league mapping.
-  '4792':{key:'msl',name:'Liga Super Malaysia',short:'LIGA SUPER',apiId:278,sportsId:null,url:'https://www.malaysianfootballleague.com/'}
+  // League ID verified against TheSportsDB's season listing; free endpoint coverage may vary.
+  '4792':{key:'msl',name:'Liga Super Malaysia',short:'LIGA SUPER',apiId:278,sportsId:'4792',url:'https://www.malaysianfootballleague.com/'}
  });
  function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value}
  function dayMY(value=Date.now()){
@@ -77,5 +76,8 @@
  }
  function unique(records){const seen=new Set();return records.filter(m=>{if(!m)return false;const k=m.source+'|'+m.id;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>(a.kickoff??Infinity)-(b.kickoff??Infinity))}
  function timeMY(stamp){return stamp===null?'Masa belum tersedia':new Intl.DateTimeFormat('ms-MY',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(stamp))+' MYT'}
- globalThis.PlusMatchData=Object.freeze({leagues,validDate,dayMY,shiftDay,kickoff,score,logo,category,normalize,groupFor,unique,timeMY});
+ const malaysiaSnapshot=Object.freeze([["2026-11-27","20:15","DPMM FC","Kelantan Red Warrior FC",5,0],["2026-11-28","16:45","Negeri Sembilan FC","Terengganu FC",1,2],["2026-11-28","17:00","Sabah FC","Selangor FC",2,4],["2026-11-29","21:00","Star City FC","Kuala Lumpur City FC",null,null],["2026-12-04","21:00","Kelantan Red Warrior FC","Negeri Sembilan FC",null,null],["2026-12-05","16:45","Penang FC","Star City FC",null,null],["2026-12-05","17:00","Sabah FC","Melaka FC",null,null],["2026-12-05","20:15","Selangor FC","DPMM FC",null,null],["2026-12-06","20:15","Johor Darul Ta'zim","Kuala Lumpur City FC",null,null]].map(Object.freeze));
+ const malaysiaScheduleURL="https://files.malaysianfootballleague.com/wp-content/uploads/2026/11/JADUAL-PERLAWANAN-UNIFI-LIGA-SUPER-2026-2027-LS1-LS22-KEMASKINI-19112026.pdf";
+ function malaysiaMatches(){return malaysiaSnapshot.map(([date,time,home,away,h,a])=>({id:'mfl-'+date+'-'+home,source:'snapshot',league:leagues['4792'].name,home,away,date,kickoff:Date.parse(date+'T'+time+':00+08:00'),status:h===null?'Jadual MFL · status belum disahkan':'Tamat · snapshot 29 Nov',group:h===null?'upcoming':'finished',homeScore:h,awayScore:a,homeLogo:null,awayLogo:null,fetchedAt:0,providerUpdatedAt:null,details:[],stats:[],timeline:[]}))}
+ globalThis.PlusMatchData=Object.freeze({leagues,validDate,dayMY,shiftDay,kickoff,score,logo,category,normalize,groupFor,unique,timeMY,malaysiaMatches,malaysiaScheduleURL});
 })();

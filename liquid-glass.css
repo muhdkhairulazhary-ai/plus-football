@@ -242,3 +242,76 @@ button, a, summary { -webkit-tap-highlight-color: #ef304630; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Football Intelligence editorial theme — preserve existing application hooks. */
+:root{--bg:#0b1120;--panel:#172238;--text:#f8fafc;--muted:#aab8cc;--line:#334155;--red:#c6ff00;--glass-edge:#334155;--glass-surface:#172238;--glass-shadow:none}
+body{background:var(--bg)}
+.ambient-lights{display:none}
+.top,.category-nav,.quick-menu{background:#0b1120;backdrop-filter:none;-webkit-backdrop-filter:none}
+.head{height:76px}
+.logo{font-style:normal;letter-spacing:-3px}
+.primary-nav a,.primary-nav a[aria-current=page]{border-radius:0;box-shadow:none;background:transparent}
+.primary-nav a[aria-current=page]{color:var(--red);border-bottom:3px solid var(--red)}
+.category-nav a[aria-current=true],.hero h1 span,.cat,.eyebrow,.mc-official,.score-centre span,.timeline-event>b{color:var(--red)}
+.breaking-label,.pill,.pill:hover,.filter.active,.standings-tabs button[aria-pressed=true]{background:var(--red);color:#0b1120;border-color:var(--red);box-shadow:none}
+.featured-story,.story,.briefs,.standings-panel,.mc-shell,.about,.mc-card,.free-api-panel,.modal-inner,.install-guide{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-heading{padding-block:16px 22px}
+.hero h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}
+.lead-layout{border-top:1px solid var(--line);grid-template-columns:minmax(0,2.4fr) minmax(230px,1fr)}
+.featured-story{display:flex;flex-direction:column}
+.featured-story .art{aspect-ratio:16/9}
+.featured-story .body{padding:24px}
+.featured-story h2{font-size:clamp(26px,3vw,40px)}
+.story .art{aspect-ratio:16/9}
+.art:not(.blue):not(.purple):not(.green):not(.gold){background:linear-gradient(135deg,#253b56,#0b1120)}
+.brief-link,.score-hero,.match-detail-btn,.match-detail,.timeline-event{background:#101a2b;border-color:var(--line)}
+.search,.mc-date-row input,.mc-source-control select,.free-api-controls input,.menu-toggle,.install-button{background:#101a2b;border-color:var(--line);border-radius:6px}
+:where(button,a,input,select,summary):focus-visible{outline-color:var(--red)}
+@media(max-width:760px){.lead-layout{grid-template-columns:minmax(0,1fr)}.hero-heading{display:block}.hero-heading>p{margin-top:10px}}
+@media(max-width:640px){.primary-nav{background:#172238;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:12px}.primary-nav a[aria-current=page] .nav-icon{color:var(--red)}.primary-nav a[aria-current=page]{background:#26364b;border-bottom:0;border-radius:8px}.featured-story,.story,.briefs,.standings-panel,.mc-shell,.about{border-radius:8px}.featured-story .body{padding:18px}}
+
+.intelligence-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px}.intelligence-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:12px;background:#172238;border:1px solid #334155;border-radius:6px;font-size:13px;font-weight:750}.intelligence-links a span{color:#c6ff00}.intelligence-links a:hover{border-color:#c6ff00}.featured-story .art img,.story .art img{object-fit:contain}.featured-story .art.has-photo img,.story .art.has-photo img{object-fit:cover}.section-heading{border-top:1px solid var(--line);padding-top:20px}.section-title{text-transform:none}.mini-heading{color:var(--red)}@media(max-width:640px){.intelligence-links{grid-template-columns:repeat(2,minmax(0,1fr))}.primary-nav a{font-size:9px}.hero h1{font-size:36px}}
+
+/* Editorial data modules */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.match-strip{padding-block:14px;border-bottom:1px solid var(--line)}
+.strip-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.strip-heading>strong{font-size:18px;letter-spacing:-.5px}
+.strip-heading>a{margin-left:auto;color:var(--red);font-size:12px;font-weight:700}
+.strip-heading select,.strip-heading button,.intel-section select{min-height:44px;padding:8px 12px;color:var(--text);border:1px solid var(--line);background:#101a2b;border-radius:5px;font:inherit;font-size:13px;max-width:100%}
+#scoreStripStatus{font-size:11px;color:var(--muted);margin:8px 0}
+.score-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+.strip-card{flex:0 0 205px;scroll-snap-align:start;padding:10px 12px;background:#172238;border:1px solid var(--line);border-radius:6px}
+.strip-card:hover{border-color:var(--red)}
+.strip-card small{display:block;color:var(--muted);font-size:10px;margin-bottom:7px}
+.strip-card>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;font-size:12px}
+.strip-card b{font-size:15px;font-variant-numeric:tabular-nums}
+.editorial-heading{font-size:25px;letter-spacing:-.8px;margin:24px 0 12px}
+.intel-section{margin-top:28px}
+.intel-section .section-heading{align-items:center}
+.intel-section .section-title{margin-bottom:6px}
+.intel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.intel-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:20px;min-width:0}
+.intel-card h3{font-size:21px;letter-spacing:-.5px;margin:0 0 10px}
+.intel-rank-row{padding:10px 0;border-bottom:1px solid var(--line)}
+.intel-rank-label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px}
+.intel-rank-label span{color:var(--muted);font-variant-numeric:tabular-nums}
+.intel-rank-label b{color:var(--red);font-variant-numeric:tabular-nums}
+.intel-rank-row progress{width:100%;height:6px;accent-color:var(--red);border:0;margin-top:8px;background:#0b1120;border-radius:5px}
+.intel-rank-row progress::-webkit-progress-bar{background:#0b1120;border-radius:5px}
+.intel-rank-row progress::-webkit-progress-value{background:#c6ff00;border-radius:5px}
+.intel-more{display:inline-block;color:var(--red);font-size:13px;font-weight:700;padding-top:16px}
+.intel-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.intel-selects label{display:grid;gap:6px;font-size:12px;color:var(--muted);min-width:0}
+#intelComparison{overflow-x:auto}
+#intelComparison .standings-table th,#intelComparison .standings-table td{padding:10px 6px;overflow-wrap:anywhere}
+#intelComparison>strong{font-size:14px}
+@media(max-width:760px){.intel-grid{grid-template-columns:minmax(0,1fr)}.intel-card{padding:16px}.strip-heading>a{font-size:11px}.strip-card{flex-basis:180px}}
+
+/* Mobile-first editorial refinement */
+.head{height:60px}.logo{font-size:40px;min-height:0}.logo small{font-size:9px;letter-spacing:4px;margin-top:8px}
+.match-strip{padding-block:8px}.strip-heading{gap:8px}.strip-heading>strong{font-size:15px}.strip-heading select,.strip-heading button{min-height:36px;padding:5px 8px;font-size:12px}
+.strip-card{flex-basis:175px;padding:8px 10px}.strip-card>div{min-height:20px}.strip-card small{margin-bottom:4px}.ticker>.wrap{min-height:40px}
+.hero{padding-top:16px}.hero-heading{padding:8px 0 10px}.hero h1{font-size:clamp(25px,3vw,38px)}.hero-heading>p{font-size:12px}.editorial-heading{margin:10px 0;font-size:20px}.lead-layout{padding-top:10px;gap:16px}
+.featured-story,.story{border:0;background:transparent;border-radius:0}.featured-story .body,.story .body{padding:12px 0}.briefs,.intel-card{border-radius:4px}.intelligence-links{margin-top:18px}.grid{gap:24px}
+@media(max-width:640px){html{scroll-padding-top:120px}body{padding-bottom:env(safe-area-inset-bottom,0px)}.head{height:58px;gap:12px}.logo{font-size:38px}.brand-note{padding-left:12px}.primary-nav{position:static;width:100%;max-width:none;margin:0;padding:0 14px;display:flex;gap:14px;overflow-x:auto;justify-content:space-between;border:0;border-radius:0;background:transparent;box-shadow:none}.primary-nav a{flex-direction:row;min-height:40px;padding:0;white-space:nowrap;min-width:max-content;border:0;font-size:10px;gap:5px}.primary-nav a[aria-current=page]{background:transparent;border-radius:0;border-bottom:2px solid var(--red)}.primary-nav .nav-icon{width:15px;height:15px}.category-nav a{min-height:36px}.category-nav>.wrap{gap:16px}.wrap{padding-inline:16px}.strip-heading>a{margin-left:0;font-size:10px}.strip-card{flex-basis:160px}.hero h1{font-size:28px}.hero-heading>p{margin-top:5px}.featured-story .body{padding:12px 0}.hero .edition-line{font-size:8px;letter-spacing:.6px}.intel-section{margin-top:16px}}

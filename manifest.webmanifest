@@ -6,8 +6,8 @@
   "display": "standalone",
   "lang": "ms",
   "description": "Berita bola sepak Malaysia dan dunia. Skor dan jadual memerlukan sambungan internet.",
-  "background_color": "#0b0b0b",
-  "theme_color": "#0b0b0b",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
   "icons": [
     {
       "src": "/icons/plus-football-192-v2.png",

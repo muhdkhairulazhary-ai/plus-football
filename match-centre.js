@@ -47,17 +47,21 @@
    }
    if(source.value==='sports'&&!league.sportsId){summary.textContent='Liga Super · liputan TheSportsDB belum disahkan';state('Liputan belum disahkan','Pemetaan Liga Super TheSportsDB belum disahkan. Gunakan sumber rasmi atau semakan API-Football manual.');return}
    const age=Date.now()-receivedAt;if(receivedAt&&age>=sportsTTL){invalidate();return}
-   const rows=records.filter(m=>m.date===selected),groups={live:[],upcoming:[],finished:[],other:[]};rows.forEach(m=>groups[D.groupFor(m)].push(m));
+   let rows=records.filter(m=>m.date===selected);
+   const fallback=source.value==='sports'&&leagueId==='4792'&&!rows.length;
+   if(fallback)rows=D.malaysiaMatches().filter(m=>m.date===selected);
+   const groups={live:[],upcoming:[],finished:[],other:[]};rows.forEach(m=>groups[D.groupFor(m)].push(m));
    summary.textContent=rows.length+' rekod dalam sampel · '+league.short+' · '+selected+' (MYT; rekod tanpa masa mengikut tarikh sumber)';
    box.replaceChildren();
-   const provenance=el('div',undefined,'mc-provenance');provenance.append(el('strong',source.value==='api'?'API-FOOTBALL':'THESPORTSDB'));
+   const provenance=el('div',undefined,'mc-provenance');provenance.append(el('strong',fallback&&rows.length?'MFL / SNAPSHOT 29 NOV 2026':source.value==='api'?'API-FOOTBALL':'THESPORTSDB'));
+   if(fallback&&rows.length){const link=el('a','Jadual rasmi MFL ↗','mc-official');link.href=D.malaysiaScheduleURL;link.target='_blank';link.rel='noopener noreferrer';provenance.append(link,el('p','Jadual asal tertakluk kepada perubahan. Keputusan snapshot, bukan LIVE.'));}
    if(receivedAt)provenance.append(el('span','Diambil '+fmt(receivedAt)));
    const apiUpdated=source.value==='api'?Date.parse([...apiDays.values()].at(-1)?.updatedAt||''):NaN;
    const providerAt=records.find(m=>m.providerUpdatedAt!==null)?.providerUpdatedAt??(Number.isFinite(apiUpdated)?apiUpdated:null);
    provenance.append(el('span',providerAt?'Gerbang dikemas kini '+fmt(providerAt):'Masa kemas kini pembekal tidak diberikan.'));
    provenance.append(el('p',(partial?'Sebahagian permintaan gagal. ':'')+'Sampel terhad; bukan senarai penuh atau feed masa nyata. LIVE hanya mengikut status pembekal yang masih segar.'));box.append(provenance);
    if(!rows.length){const empty=el('div',undefined,'mc-state');empty.append(el('strong','Tiada rekod dalam sampel untuk tarikh ini'),el('p','Ini tidak bermakna tiada perlawanan berlangsung. Pilih tarikh lain atau semak sumber rasmi.'));
-    const dates=[...new Set(records.map(m=>m.date))].sort().slice(0,8);
+    const dates=[...new Set([...records,...(fallback?D.malaysiaMatches():[])].map(m=>m.date))].sort().slice(0,8);
     if(dates.length){const samples=el('div',undefined,'mc-sample-days');samples.append(el('p','Tarikh yang tersedia dalam sampel:'));for(const day of dates){const b=el('button',day);b.type='button';b.addEventListener('click',()=>selectDate(day));samples.append(b)}empty.append(samples)}
     empty.append(official());box.append(empty)}
    for(const [key,label] of [['live','LIVE'],['upcoming','AKAN DATANG'],['finished','TAMAT'],['other','STATUS LAIN / BELUM DISAHKAN']]){
@@ -83,6 +87,7 @@
    if(request!==token||!navigator.onLine)return;
    isLoading=false;
    const available=results.filter(result=>result.status==='fulfilled'&&(result.value.events===null||Array.isArray(result.value.events)));
+   if(!available.length&&id==='4792'){receivedAt=Date.now();partial=true;records=[];render();return}
    if(!available.length){summary.textContent='Data belum tersedia.';state('Sambungan tergendala','Pembekal tidak dapat dicapai atau respons tidak sah. Tiada data rekaan dipaparkan.',true);return}
    partial=available.length<2;receivedAt=Math.min(...paths.filter((path,i)=>results[i].status==='fulfilled'&&(results[i].value.events===null||Array.isArray(results[i].value.events))).map(path=>sportsCache.get(path)?.at).filter(Number.isFinite));if(!Number.isFinite(receivedAt))receivedAt=Date.now();
    records=D.unique(available.flatMap(result=>(result.value.events||[]).map(raw=>D.normalize(raw,'sports',D.leagues[id],receivedAt))));render();

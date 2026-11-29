@@ -4,9 +4,8 @@
  const leagues=Object.freeze({
   '4328':{key:'epl',name:'Premier League',short:'EPL',apiId:39,sportsId:'4328',url:'https://www.premierleague.com/en/fixtures'},
   '4480':{key:'ucl',name:'UEFA Champions League',short:'UCL',apiId:2,sportsId:'4480',url:'https://www.uefa.com/uefachampionsleague/fixtures-results/'},
-  // The previous site used 4792, but its TheSportsDB coverage was not verified.
-  // Preserve the filter identity without fetching an unverified league mapping.
-  '4792':{key:'msl',name:'Liga Super Malaysia',short:'LIGA SUPER',apiId:278,sportsId:null,url:'https://www.malaysianfootballleague.com/'}
+  // League ID verified against TheSportsDB's season listing; free endpoint coverage may vary.
+  '4792':{key:'msl',name:'Liga Super Malaysia',short:'LIGA SUPER',apiId:278,sportsId:'4792',url:'https://www.malaysianfootballleague.com/'}
  });
  function validDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value}
  function dayMY(value=Date.now()){

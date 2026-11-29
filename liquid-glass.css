@@ -242,3 +242,30 @@ button, a, summary { -webkit-tap-highlight-color: #ef304630; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Football Intelligence editorial theme — preserve existing application hooks. */
+:root{--bg:#0b1120;--panel:#172238;--text:#f8fafc;--muted:#aab8cc;--line:#334155;--red:#c6ff00;--glass-edge:#334155;--glass-surface:#172238;--glass-shadow:none}
+body{background:var(--bg)}
+.ambient-lights{display:none}
+.top,.category-nav,.quick-menu{background:#0b1120;backdrop-filter:none;-webkit-backdrop-filter:none}
+.head{height:76px}
+.logo{font-style:normal;letter-spacing:-3px}
+.primary-nav a,.primary-nav a[aria-current=page]{border-radius:0;box-shadow:none;background:transparent}
+.primary-nav a[aria-current=page]{color:var(--red);border-bottom:3px solid var(--red)}
+.category-nav a[aria-current=true],.hero h1 span,.cat,.eyebrow,.mc-official,.score-centre span,.timeline-event>b{color:var(--red)}
+.breaking-label,.pill,.pill:hover,.filter.active,.standings-tabs button[aria-pressed=true]{background:var(--red);color:#0b1120;border-color:var(--red);box-shadow:none}
+.featured-story,.story,.briefs,.standings-panel,.mc-shell,.about,.mc-card,.free-api-panel,.modal-inner,.install-guide{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-heading{padding-block:16px 22px}
+.hero h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em}
+.lead-layout{border-top:1px solid var(--line);grid-template-columns:minmax(0,2.4fr) minmax(230px,1fr)}
+.featured-story{display:flex;flex-direction:column}
+.featured-story .art{aspect-ratio:16/9}
+.featured-story .body{padding:24px}
+.featured-story h2{font-size:clamp(26px,3vw,40px)}
+.story .art{aspect-ratio:16/9}
+.art:not(.blue):not(.purple):not(.green):not(.gold){background:linear-gradient(135deg,#253b56,#0b1120)}
+.brief-link,.score-hero,.match-detail-btn,.match-detail,.timeline-event{background:#101a2b;border-color:var(--line)}
+.search,.mc-date-row input,.mc-source-control select,.free-api-controls input,.menu-toggle,.install-button{background:#101a2b;border-color:var(--line);border-radius:6px}
+:where(button,a,input,select,summary):focus-visible{outline-color:var(--red)}
+@media(max-width:760px){.lead-layout{grid-template-columns:minmax(0,1fr)}.hero-heading{display:block}.hero-heading>p{margin-top:10px}}
+@media(max-width:640px){.primary-nav{background:#172238;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:12px}.primary-nav a[aria-current=page] .nav-icon{color:var(--red)}.primary-nav a[aria-current=page]{background:#26364b;border-bottom:0;border-radius:8px}.featured-story,.story,.briefs,.standings-panel,.mc-shell,.about{border-radius:8px}.featured-story .body{padding:18px}}

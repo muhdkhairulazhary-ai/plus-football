@@ -307,3 +307,11 @@ body{background:var(--bg)}
 #intelComparison .standings-table th,#intelComparison .standings-table td{padding:10px 6px;overflow-wrap:anywhere}
 #intelComparison>strong{font-size:14px}
 @media(max-width:760px){.intel-grid{grid-template-columns:minmax(0,1fr)}.intel-card{padding:16px}.strip-heading>a{font-size:11px}.strip-card{flex-basis:180px}}
+
+/* Mobile-first editorial refinement */
+.head{height:60px}.logo{font-size:40px;min-height:0}.logo small{font-size:9px;letter-spacing:4px;margin-top:8px}
+.match-strip{padding-block:8px}.strip-heading{gap:8px}.strip-heading>strong{font-size:15px}.strip-heading select,.strip-heading button{min-height:36px;padding:5px 8px;font-size:12px}
+.strip-card{flex-basis:175px;padding:8px 10px}.strip-card>div{min-height:20px}.strip-card small{margin-bottom:4px}.ticker>.wrap{min-height:40px}
+.hero{padding-top:16px}.hero-heading{padding:8px 0 10px}.hero h1{font-size:clamp(25px,3vw,38px)}.hero-heading>p{font-size:12px}.editorial-heading{margin:10px 0;font-size:20px}.lead-layout{padding-top:10px;gap:16px}
+.featured-story,.story{border:0;background:transparent;border-radius:0}.featured-story .body,.story .body{padding:12px 0}.briefs,.intel-card{border-radius:4px}.intelligence-links{margin-top:18px}.grid{gap:24px}
+@media(max-width:640px){html{scroll-padding-top:120px}body{padding-bottom:env(safe-area-inset-bottom,0px)}.head{height:58px;gap:12px}.logo{font-size:38px}.brand-note{padding-left:12px}.primary-nav{position:static;width:100%;max-width:none;margin:0;padding:0 14px;display:flex;gap:14px;overflow-x:auto;justify-content:space-between;border:0;border-radius:0;background:transparent;box-shadow:none}.primary-nav a{flex-direction:row;min-height:40px;padding:0;white-space:nowrap;min-width:max-content;border:0;font-size:10px;gap:5px}.primary-nav a[aria-current=page]{background:transparent;border-radius:0;border-bottom:2px solid var(--red)}.primary-nav .nav-icon{width:15px;height:15px}.category-nav a{min-height:36px}.category-nav>.wrap{gap:16px}.wrap{padding-inline:16px}.strip-heading>a{margin-left:0;font-size:10px}.strip-card{flex-basis:160px}.hero h1{font-size:28px}.hero-heading>p{margin-top:5px}.featured-story .body{padding:12px 0}.hero .edition-line{font-size:8px;letter-spacing:.6px}.intel-section{margin-top:16px}}

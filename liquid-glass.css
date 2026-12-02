@@ -262,7 +262,7 @@ body{background:var(--bg)}
 .featured-story .art{aspect-ratio:1/1}
 .featured-story .body{padding:24px}
 .featured-story h2{font-size:clamp(26px,3vw,40px)}
-.story .art{aspect-ratio:16/9}
+.story .art{aspect-ratio:1/1}
 .art:not(.blue):not(.purple):not(.green):not(.gold){background:linear-gradient(135deg,#571321,#0b0b0d 72%)}
 .brief-link,.score-hero,.match-detail-btn,.match-detail,.timeline-event{background:#101a2b;border-color:var(--line)}
 .search,.mc-date-row input,.mc-source-control select,.free-api-controls input,.menu-toggle,.install-button{background:#101a2b;border-color:var(--line);border-radius:6px}

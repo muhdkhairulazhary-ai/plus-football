@@ -52,8 +52,8 @@ test('details/stats/timeline are conditional, source text remains plain and adde
  assert.equal(m.details[0][1],'<script>alert(1)</script>');assert.equal(m.stats.length,1);
  assert.equal(m.timeline[0].minute,12);assert.equal(m.timeline[1].added,2);
 });
-test('logos require HTTPS and MSL sports mapping stays disabled until verified',()=>{
+test('logos require HTTPS and verified MSL sports mapping points at Liga Super',()=>{
  assert.equal(D.logo('javascript:alert(1)'),null);assert.equal(D.logo('http://example.test/logo.png'),null);
  assert.equal(D.logo('https://user:password@example.test/logo.png'),null);
- assert.equal(D.leagues['4792'].sportsId,null);
+ assert.equal(D.leagues['4792'].sportsId,'4792');
 });

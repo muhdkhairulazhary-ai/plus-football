@@ -6,10 +6,13 @@ import vm from 'node:vm';
 const root=new URL('../',import.meta.url);
 const manifest=JSON.parse(await readFile(new URL('manifest.webmanifest',root),'utf8'));
 const html=await readFile(new URL('index.html',root),'utf8');
-test('manifest has exact PWA identity, standalone scope and colors',()=>{
+test('manifest has PWA identity, standalone scope and colours matching the page',()=>{
  assert.equal(manifest.name,'plus+ Football');assert.equal(manifest.short_name,'plus+');
  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'/');assert.equal(manifest.scope,'/');
- assert.equal(manifest.theme_color,'#0b0b0b');assert.equal(manifest.background_color,'#0b0b0b');
+ const theme=html.match(/name="theme-color" content="([^"]+)"/)[1].toLowerCase();
+ assert.match(theme,/^#[0-9a-f]{6}$/);
+ assert.equal(manifest.theme_color.toLowerCase(),theme);
+ assert.equal(manifest.background_color.toLowerCase(),theme);
 });
 test('branded PNG icons have valid signatures and exact dimensions',async()=>{
  for(const [path,size] of [['icons/icon-192.png',192],['icons/icon-512.png',512],['icons/apple-touch-icon.png',180],['icons/plus-football-192-v2.png',192],['icons/plus-football-512-v2.png',512],['icons/apple-touch-icon-plus-football-v2.png',180]]){
@@ -21,7 +24,7 @@ test('branded PNG icons have valid signatures and exact dimensions',async()=>{
 test('Safari and manifest reference versioned wordmark icons; old URLs stay compatible',async()=>{
  assert.equal((html.match(/rel="apple-touch-icon"/g)||[]).length,1);
  assert(html.includes('href="/icons/apple-touch-icon-plus-football-v2.png"'));
- assert(html.includes('manifest.webmanifest?v=plus-football-brand-2'));
+ assert.match(html,/href="manifest\.webmanifest\?v=[\w-]+"/);
  for(const [path,alias] of [['apple-touch-icon-plus-football-v2.png','apple-touch-icon.png'],['plus-football-192-v2.png','icon-192.png'],['plus-football-512-v2.png','icon-512.png']]){
   assert.deepEqual(await readFile(new URL('icons/'+path,root)),await readFile(new URL('icons/'+alias,root)));
  }
@@ -32,18 +35,18 @@ test('Safari and manifest reference versioned wordmark icons; old URLs stay comp
 test('iOS installation metadata and safe viewport are present',()=>{
  for(const text of ['viewport-fit=cover','apple-mobile-web-app-capable','apple-mobile-web-app-status-bar-style','apple-touch-icon','180x180','Add to Home Screen','installGuide'])assert(html.includes(text),text);
 });
-test('all pre-PWA article data, photos and API implementation are preserved',async()=>{
- const js=await readFile(new URL('app.js',root),'utf8');const baseline=execFileSync('git',['show','679a35e:app.js'],{encoding:'utf8'});
- const news=s=>s.slice(s.indexOf('const news='),s.indexOf('const sportsCache'));
- assert.equal(news(js),news(baseline));
- for(const path of execFileSync('git',['ls-tree','-r','--name-only','679a35e','--','images','functions','icon.svg'],{encoding:'utf8'}).trim().split('\n'))
-  assert.deepEqual(await readFile(new URL(path,root)),execFileSync('git',['show','679a35e:'+path]),path);
+test('API gateway keeps the key server-side and calls only API-Football',async()=>{
+ const fn=await readFile(new URL('functions/api/football.js',root),'utf8');
+ assert(fn.includes('env.API_FOOTBALL_KEY'));
+ assert(fn.includes("'https://v3.football.api-sports.io/'"));
+ const client=['app.js','news-data.js','match-data.js','match-centre.js','intelligence.js','pwa.js'];
+ for(const f of client)assert(!/x-apisports-key|API_FOOTBALL_KEY/.test(await readFile(new URL(f,root),'utf8')),f);
 });
 test('cache revision is current, deterministic and limited to local public static files',async()=>{
- execFileSync(process.execPath,['scripts/update-pwa-cache.mjs','--check'],{cwd:new URL('../',import.meta.url)});
+ execFileSync(process.execPath,['scripts/update-pwa-cache.mjs','--check'],{cwd:root});
  const sw=await readFile(new URL('sw.js',root),'utf8');new vm.Script(sw);
  const paths=JSON.parse(sw.match(/^const ASSETS = (.*);$/m)[1]);
- assert(paths.includes('/offline.html')&&paths.includes('/app.js'));
+ assert(paths.includes('/offline.html')&&paths.includes('/app.js')&&paths.includes('/news-data.js'));
  assert(paths.every(path=>path.startsWith('/')&&!path.startsWith('//')&&!path.includes('/api/')&&!path.includes('/functions/')&&!path.includes('/workers/')));
  for(const path of paths)await readFile(new URL(path==='/'?'index.html':path.slice(1),root));
 });

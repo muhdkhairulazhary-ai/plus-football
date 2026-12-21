@@ -57,3 +57,16 @@ test('logos require HTTPS and verified MSL sports mapping points at Liga Super',
  assert.equal(D.logo('https://user:password@example.test/logo.png'),null);
  assert.equal(D.leagues['4792'].sportsId,'4792');
 });
+test('Liga Super snapshot rows are well formed, sorted and use known team names',()=>{
+ const teams=new Set(["Johor Darul Ta'zim","Selangor FC","Kuching City FC","Sabah FC","Terengganu FC","Penang FC","Negeri Sembilan FC","Kuala Lumpur City FC","Star City FC","DPMM FC","Melaka FC","Kelantan Red Warrior FC"]);
+ const rows=D.malaysiaMatches();assert(rows.length>0);
+ let prev=-Infinity;
+ for(const m of rows){
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&D.validDate(m.date),m.date);
+  assert(Number.isFinite(m.kickoff),m.id);assert(m.kickoff>=prev,'sorted: '+m.id);prev=m.kickoff;
+  assert(teams.has(m.home),m.home);assert(teams.has(m.away),m.away);assert.notEqual(m.home,m.away);
+  assert((m.homeScore===null)===(m.awayScore===null),m.id);
+  if(m.homeScore!==null)assert(Number.isInteger(m.homeScore)&&m.homeScore>=0&&Number.isInteger(m.awayScore)&&m.awayScore>=0,m.id);
+ }
+ assert.equal(new Set(rows.map(m=>m.date+m.home)).size,rows.length,'no duplicate fixtures');
+});

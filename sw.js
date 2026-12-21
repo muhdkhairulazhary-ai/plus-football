@@ -2,7 +2,7 @@
  * Run `node scripts/update-pwa-cache.mjs` after changing cached content.
  * Football APIs and every cross-origin request are ALWAYS network-only.
  */
-const VERSION = 'pwa-v1-1957af792a104c82';
+const VERSION = 'pwa-v1-a4beeb916e81d279';
 const CACHE_PREFIX = 'plus-football-static-';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const NETWORK_TIMEOUT_MS = 4000;

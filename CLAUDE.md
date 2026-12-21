@@ -46,6 +46,27 @@ Site ini diselenggara oleh Claude sejak 21 Dis 2026 (sebelum ini automasi ChatGP
 6. Jangan padam atau ubah fakta berita lama kecuali membetulkan kesilapan yang
    terbukti.
 
+## Data Liga Super (match-data.js → `malaysiaSnapshot`)
+Senarai perlawanan Liga Super yang dipaparkan di halaman Skor apabila API percuma
+tiada data. Format setiap baris:
+`["YYYY-MM-DD","HH:MM","Tuan rumah","Pelawat",golTuanRumah,golPelawat]`
+- Masa dalam MYT (24 jam). Perlawanan belum dimain: gol `null,null`.
+- Nama pasukan ikut ejaan sedia ada: "Johor Darul Ta'zim", "Selangor FC",
+  "Kuching City FC", "Sabah FC", "Terengganu FC", "Penang FC", "Negeri Sembilan FC",
+  "Kuala Lumpur City FC", "Star City FC", "DPMM FC", "Melaka FC", "Kelantan Red Warrior FC".
+- Kemas kini harian: isi skor perlawanan yang sudah tamat (sahkan dengan MFL /
+  Bernama / RTM / TNT Sports), dan tambah perlawanan 14 hari akan datang dengan
+  tarikh + masa daripada laman MFL, jadual rasmi MFL atau Flashscore.
+- Perlawanan ditangguhkan: buang baris itu (jangan letak skor).
+- Jangan padam keputusan lama yang betul. Susun ikut tarikh, kemudian masa.
+
+## Kedudukan liga (app.js → `leagues.msl.rows`)
+Format: `["Pasukan",main,bezaGol,mata]`. Kemas kini HANYA jika jadual penuh 12
+pasukan yang terkini diperoleh daripada satu sumber yang boleh dipercayai, dan
+jumlah perlawanan setiap pasukan konsisten dengan keputusan. Jangan campur angka
+daripada sumber berbeza. Kemas kini juga medan `source` dengan nama sumber + tarikh.
+Jika tidak pasti, jangan ubah.
+
 ## Sebelum push (WAJIB)
 ```sh
 node scripts/update-pwa-cache.mjs     # kemas kini versi cache PWA

@@ -23,7 +23,7 @@
     table.append(body);result.append(table);
     const delta=rate(a)-rate(b);
     result.append(make('strong',Math.abs(delta)<0.001?'Kedua-dua kelab mencatat purata mata sama.':(delta>0?a[0]:b[0])+' mendahului pada purata mata.'));
-    result.append(make('p','Ini perbandingan rekod sejarah, bukan ramalan keputusan atau kebarangkalian menang. Data gol dijaringkan, kecederaan dan prestasi terkini tidak tersedia.','standings-note'));
+    result.append(make('p','Berdasarkan rekod musim ini, bukan ramalan.','standings-note'));
   }
   function updateLeague(){
     const l=leagues[league.value];if(!l)return;
@@ -35,13 +35,14 @@
     }
     for(const select of [home,away])select.replaceChildren(...rows.map(r=>{const o=make('option',r[0]);o.value=r[0];return o}));
     away.selectedIndex=rows.length>1?1:0;
-    $id('intelSource').textContent=''+(l.updated?'Semakan '+l.updated+' · ':'Snapshot 29 Nov 2026 · ')+l.source;
+    $id('intelSource').textContent=''+'Sumber: '+l.source+(l.updated?' · '+l.updated:'');
     compare();
   }
   league.addEventListener('change',updateLeague);home.addEventListener('change',compare);away.addEventListener('change',compare);updateLeague();
   const strip=$id('scoreStrip'),status=$id('scoreStripStatus'),select=$id('stripLeague'),refresh=$id('stripRefresh');
   let request=0,expiry,loaded=false;
-  function clear(message){request++;clearTimeout(expiry);strip.replaceChildren();status.textContent=message;refresh.disabled=false;}
+  const stripSection=strip.closest('.match-strip');
+  function clear(message){request++;clearTimeout(expiry);strip.replaceChildren();status.textContent=message;refresh.disabled=false;stripSection.hidden=false;}
   async function load(){
     clear('Menyemak sampel perlawanan…');const token=request,id=select.value,l=D.leagues[id];loaded=true;
     if(!navigator.onLine){clear('Di luar talian. Skor memerlukan internet.');return}
@@ -57,7 +58,8 @@
     if(id==='4792'&&!matches.some(m=>m.date===today)) { const nearby=mslSnapshot.filter(r=>Math.abs(Date.parse(r[0])-Date.parse(today))<=86400000); if(nearby.length){renderMslStrip(nearby);return} }
     const recent=matches.filter(m=>m.date===today||m.date===D.shiftDay(today,-1)||m.date===D.shiftDay(today,1));
     const display=(recent.length?recent:matches).slice(0,8);
-    status.textContent=!valid.length?'Sumber tidak dapat dicapai.':display.length?'Sampel TheSportsDB · bukan live masa nyata'+(valid.length<2?' · sebahagian data gagal':''):'Tiada rekod dalam sampel.';
+    stripSection.hidden=!valid.length;
+    status.textContent=!valid.length?'Sumber tidak dapat dicapai.':display.length?'Sumber: TheSportsDB':'Tiada rekod dalam sampel.';
     for(const m of display){
       const card=make('a',undefined,'strip-card');card.href='#skor';card.addEventListener('click',()=>{location.hash='skor';showView('skor');loadScores(id)});
       const group=D.groupFor(m,now);const scores=group==='finished'&&m.homeScore!==null&&m.awayScore!==null;

@@ -1,0 +1,82 @@
+/* plus+ Football — susun atur portal berita (Dis 2026).
+ * Dimuat SELEPAS styles.css dan liquid-glass.css; hanya mengatasi susun atur.
+ * Buang pautan <link href="portal.css"> dalam index.html untuk kembali ke reka bentuk lama.
+ */
+
+/* ---------- Warna ikut kategori ---------- */
+.art.cat-malaysia{background:linear-gradient(135deg,#f2c230 0%,#8a6a08 38%,#141109 100%)!important}
+.art.cat-epl{background:linear-gradient(135deg,#7b2fbf 0%,#3d195b 45%,#120a1c 100%)!important}
+.art.cat-ucl{background:linear-gradient(135deg,#2a5bd7 0%,#0e1e5b 45%,#070b1d 100%)!important}
+.art.cat-intl{background:linear-gradient(135deg,#0f9f7a 0%,#0b4d3e 45%,#06140f 100%)!important}
+.art.cat-malaysia>strong{color:#fff;text-shadow:0 1px 0 #0006}
+.story.cat-malaysia .cat,.featured-story.cat-malaysia .cat{color:#f2c230}
+.story.cat-epl .cat,.featured-story.cat-epl .cat{color:#b78cf0}
+.story.cat-ucl .cat,.featured-story.cat-ucl .cat{color:#7ea2ff}
+.story.cat-intl .cat,.featured-story.cat-intl .cat{color:#3fd3a8}
+
+/* ---------- Kad berita: seluruh kad boleh ditekan ---------- */
+.story,.featured-story{cursor:pointer}
+.story .pill,.featured-story .pill{background:none;color:var(--red);min-height:auto;padding:0;font-size:12px;letter-spacing:.3px}
+.story .pill:hover,.featured-story .pill:hover{background:none;text-decoration:underline}
+.story .source{display:none}
+.story .body>p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px}
+.story .art{aspect-ratio:16/9;padding:18px}
+.story .art>strong{font-size:clamp(20px,2.2vw,28px)}
+.story-photo>.art{aspect-ratio:16/9}
+.story .story-photo>.photo-credit{display:none}
+
+/* ---------- Berita utama: 16:9 di semua saiz ---------- */
+.featured-story>.art,.featured-story .story-photo>.art{aspect-ratio:16/9}
+.featured-story .body{padding:22px 26px 24px}
+.featured-story h2{font-size:clamp(22px,2.4vw,32px);margin:8px 0 10px}
+
+/* ---------- Bahagian atas lebih padat ---------- */
+.hero{padding-top:18px}
+.edition-line{margin-bottom:6px}
+.editorial-heading{margin:4px 0 12px}
+#homeLead[hidden]~#berita .intel-section{display:none}
+.match-strip[hidden]{display:none!important}
+
+/* ---------- Butang muat lagi ---------- */
+.load-more{display:block;width:100%;margin:22px 0 8px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;color:var(--text);font-weight:800;font-size:13px;letter-spacing:.3px;cursor:pointer}
+.load-more:hover{border-color:var(--red)}
+.load-more[hidden]{display:none}
+#berita .intel-section{margin-top:40px}
+
+/* ---------- Perbandingan pasukan: tiada limpahan ---------- */
+.intel-selects{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.intel-selects label{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:12px}
+.intel-selects select{width:100%;min-width:0;max-width:100%}
+.intel-card .standings-table{width:100%;table-layout:fixed}
+.intel-card .standings-table th{word-break:normal;overflow-wrap:normal;hyphens:none;letter-spacing:0;font-size:10px;line-height:1.3;white-space:normal}
+.intel-card .standings-table th:first-child,.intel-card .standings-table td:first-child{width:42%}
+
+/* ---------- Telefon ---------- */
+@media(max-width:640px){
+  .ticker,.briefs{display:none}
+  .hero{padding-top:12px}
+  .editorial-heading{font-size:20px}
+  /* berita utama: gambar 16:9, bukan segi empat penuh skrin */
+  .featured-story>.art,.featured-story .story-photo>.art{aspect-ratio:16/9;padding:18px}
+  .featured-story .art>strong{font-size:26px}
+  .featured-story .story-photo>.photo-credit{display:none}
+  .featured-story .body{padding:16px 18px 18px}
+  .featured-story h2{font-size:22px;margin:8px 0}
+  .featured-story .source{display:none}
+  .featured-story .body>p{margin-bottom:12px}
+
+  /* senarai berita padat: gambar kecil di kiri, tajuk di kanan */
+  .grid{grid-template-columns:1fr;gap:0}
+  .story{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .story:hover{transform:none}
+  .story>.art,.story>.story-photo,.story .story-photo>.art{width:96px;aspect-ratio:1/1;border-radius:10px;overflow:hidden}
+  .story .art{padding:8px}
+  .story .art-logo{display:none}
+  .story .art>strong{font-size:12px;line-height:1.15;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .story .body{padding:0}
+  .story .body h2{font-size:16px;line-height:1.3;margin:4px 0 6px;letter-spacing:-.2px}
+  .story .body>p{display:none}
+  .story .meta{margin-top:2px;font-size:11px}
+  .section-heading{margin-bottom:6px}
+  .intel-grid{grid-template-columns:1fr}
+}

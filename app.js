@@ -64,10 +64,11 @@ const menuToggle=document.getElementById('menuToggle'),quickMenu=document.getEle
 const categories=['Semua','Malaysia','EPL','UCL','Antarabangsa'];
 let active='Semua';
 const $=id=>document.getElementById(id);
+const catSlug=c=>({'Malaysia':'malaysia','EPL':'epl','UCL':'ucl','Antarabangsa':'intl'})[c]||'other';
 function artFor(n,priority=false,context='card'){
- const art=document.createElement('div');art.className='art '+n.theme;
+ const art=document.createElement('div');art.className='art '+n.theme+' cat-'+catSlug(n.category);
  const logo=safeText('span','plus+');logo.className='art-logo';
- const cover=safeText('strong',n.cover.replace(/<br\s*\/?\s*>/gi,'\n').replace(/<[^>]+>/g,''));art.append(logo,cover);
+ const cover=safeText('strong',n.cover.replace(/<br\s*\/?\s*>/gi,'\n').replace(/<[^>]+>/g,'').replace(/(\d)\s*[–-]\s*(\d)/g,'$1\u2060–\u2060$2'));art.append(logo,cover);
  const image=n.image||(n.id===1?'https://commons.wikimedia.org/wiki/Special:FilePath/Malaysia_fans_waving_flag.jpg':'');
  if(image){const img=document.createElement('img');img.alt=n.photo?.alt||n.title;img.width=n.photo?.width||1080;img.height=n.photo?.height||1080;img.loading=priority?'eager':'lazy';img.decoding='async';if(priority)img.fetchPriority='high';
   if(n.photo){art.classList.add('photo-art');img.srcset=n.photo.srcset;img.sizes=context==='modal'?'(min-width:730px) 660px, 100vw':'(min-width:1000px) 400px, (min-width:641px) 50vw, 100vw';img.style.objectFit=n.photo.fit;img.style.objectPosition=n.photo.position;}
@@ -85,11 +86,12 @@ function photoCredit(n){
  return credit;
 }
 function storyFor(n,featured=false){
- const card=document.createElement('article');card.className=featured?'featured-story':'story';card.dataset.article=String(n.id);
+ const card=document.createElement('article');card.className=(featured?'featured-story':'story')+' cat-'+catSlug(n.category);card.dataset.article=String(n.id);
+ card.addEventListener('click',e=>{if(!e.target.closest('a,button'))openArticle(n.id)});
  if(n.photo){const figure=document.createElement('figure');figure.className='story-photo';figure.append(artFor(n,featured),photoCredit(n));card.append(figure)}else card.append(artFor(n,featured));
  const body=document.createElement('div');body.className='body';const cat=safeText('span',n.category);cat.className='cat';
  const title=safeText('h2',n.title),summary=safeText('p',n.summary);const meta=document.createElement('div');meta.className='meta';
- const button=safeText('button','BACA CERITA ↗');button.type='button';button.className='pill';button.dataset.id=String(n.id);button.setAttribute('aria-label','Baca: '+n.title);button.addEventListener('click',()=>openArticle(n.id));
+ const button=safeText('button','BACA →');button.type='button';button.className='pill';button.dataset.id=String(n.id);button.setAttribute('aria-label','Baca: '+n.title);button.addEventListener('click',()=>openArticle(n.id));
  meta.append(safeText('span',n.date),button);const source=safeText('div','Sumber: '+(n.source||'Bernama · RTM'));source.className='source';body.append(cat,title,summary,meta,source);
  if(n.id===1){const credit=safeText('div','Gambar hiasan penyokong Malaysia (2017) · ');credit.className='photo-credit';const link=safeText('a','Qaedi Shamsuddin / CC BY 2.0');link.href='https://commons.wikimedia.org/wiki/File:Malaysia_fans_waving_flag.jpg';link.target='_blank';link.rel='noopener noreferrer';credit.append(link);body.append(credit)}
  card.append(body);return card;
@@ -98,12 +100,14 @@ function renderFilters(){
  $('filters').replaceChildren(...categories.map(c=>{const b=safeText('button',c);b.type='button';b.className='filter'+(c===active?' active':'');b.dataset.cat=c;b.setAttribute('aria-pressed',String(c===active));b.addEventListener('click',()=>chooseCategory(c));return b}));
  document.querySelectorAll('[data-nav]').forEach(a=>a.setAttribute('aria-current',String(a.dataset.nav===active)));
 }
+const PAGE_SIZE=10;let shown=PAGE_SIZE,featuredId=null;
 function renderArticles(){
- const q=$('search').value.toLocaleLowerCase('ms');const list=news.filter(n=>n.verified&&(active==='Semua'||n.category===active)&&[n.title,n.summary,n.category].join(' ').toLocaleLowerCase('ms').includes(q));
- $('articles').replaceChildren(...list.map(n=>storyFor(n)));$('empty').hidden=list.length>0;$('storyCount').textContent=list.length+' ARTIKEL';
+ const q=$('search').value.toLocaleLowerCase('ms');const onHome=active==='Semua'&&!q;const list=news.filter(n=>n.verified&&!(onHome&&n.id===featuredId)&&(active==='Semua'||n.category===active)&&[n.title,n.summary,n.category].join(' ').toLocaleLowerCase('ms').includes(q));
+ $('articles').replaceChildren(...list.slice(0,shown).map(n=>storyFor(n)));$('empty').hidden=list.length>0;$('storyCount').textContent=(list.length+(onHome&&featuredId!==null?1:0))+' BERITA';
+ const more=$('loadMore');more.hidden=list.length<=shown;more.textContent='Muat lagi berita ('+(list.length-shown)+')';
  $('homeLead').hidden=active!=='Semua'||q.length>0;
 }
-function chooseCategory(category){active=category;renderFilters();renderArticles();if(location.hash!=='#berita')location.hash='berita';showView('berita');}
+function chooseCategory(category){active=category;shown=PAGE_SIZE;renderFilters();renderArticles();if(location.hash!=='#berita')location.hash='berita';showView('berita');}
 const views=['berita','skor','perlawanan','kedudukan','statistik','tentang'];
 const loadedViews=new Set();
 function showView(id){
@@ -115,7 +119,7 @@ function showView(id){
  window.scrollTo({top:0,behavior:'auto'});
 }
 function renderLead(){
- const published=news.filter(n=>n.verified);const latest=published[0];const featured=published.slice(0,5).find(n=>n.image)||latest;
+ const published=news.filter(n=>n.verified);const latest=published[0];const featured=published.slice(0,5).find(n=>n.image)||latest;featuredId=featured.id;
  $('featuredStory').replaceChildren(storyFor(featured,true));
  $('editionDate').textContent='KEMAS KINI · '+latest.date.toUpperCase();
  $('breakingStory').textContent=latest.title+' · '+latest.date;
@@ -144,7 +148,8 @@ document.addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
  }
 });
-$('search').addEventListener('input',renderArticles);
+$('search').addEventListener('input',()=>{shown=PAGE_SIZE;renderArticles()});
+$('loadMore').addEventListener('click',()=>{const first=shown;shown+=PAGE_SIZE;renderArticles();$('articles').children[first]?.querySelector('button')?.focus({preventScroll:true})});
 document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();chooseCategory(a.dataset.nav)}));
 document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.dataset.nav||a.classList.contains('skip-link'))return;a.addEventListener('click',e=>{const id=a.hash.slice(1);if(!views.includes(id))return;e.preventDefault();if(location.hash!==a.hash)location.hash=id;showView(id);closeQuickMenu()})});
 window.addEventListener('hashchange',()=>showView(location.hash.slice(1)));

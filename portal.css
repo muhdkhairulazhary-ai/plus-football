@@ -80,3 +80,20 @@
   .section-heading{margin-bottom:6px}
   .intel-grid{grid-template-columns:1fr}
 }
+
+/* ---------- Artikel: kongsi, berita berkaitan, label BARU ---------- */
+.modal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 18px}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#ffffff0d;color:var(--text);font-weight:800;font-size:13px;cursor:pointer;text-decoration:none}
+.share-btn:hover{border-color:var(--red)}
+.share-wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.share-wa:hover{background:#178a45;border-color:#178a45}
+.share-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.related{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.related h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.related-item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--text);cursor:pointer}
+.related-item:last-child{border-bottom:0}
+.related-item small{display:block;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#ff6573;margin-bottom:4px}
+.related-item.cat-malaysia small{color:#f2c230}.related-item.cat-epl small{color:#b78cf0}.related-item.cat-ucl small{color:#7ea2ff}.related-item.cat-intl small{color:#3fd3a8}
+.related-item strong{font-size:15px;line-height:1.35}
+.related-item:hover strong{text-decoration:underline}
+.fresh-badge{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:900;letter-spacing:.8px;padding:2px 6px;border-radius:4px;vertical-align:1px}

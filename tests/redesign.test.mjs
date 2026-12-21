@@ -33,3 +33,14 @@ test('share previews use an absolute 1200x630 image that exists locally',async()
 test('featured story is drawn from the newest articles, not an old photo story',()=>{
  assert.match(js,/const featured=published\.slice\(0,5\)\.find\(n=>n\.image\)\|\|latest/);
 });
+test('articles have shareable links, share buttons and related stories',()=>{
+ assert(js.includes("history.pushState({article:id"));assert(js.includes("'#berita-'+id"));
+ assert(js.includes("https://wa.me/?text="));assert(js.includes('navigator.share'));
+ for(const id of ['shareArticle','whatsappArticle','modalRelated','relatedList','loadMore'])assert(html.includes(`id="${id}"`),id);
+});
+test('fresh badge date parser understands Malay month names',()=>{
+ const src=js.slice(js.indexOf('const MONTHS='),js.indexOf('function isFresh'));
+ const newsDay=vm.runInNewContext(src+';newsDay');
+ assert.equal(newsDay('21 Dis 2026'),Date.UTC(2026,11,21));assert.equal(newsDay('5 Ogo 2026'),Date.UTC(2026,7,5));
+ assert.equal(newsDay('Artikel contoh'),null);
+});

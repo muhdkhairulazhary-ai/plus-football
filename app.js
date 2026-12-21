@@ -64,6 +64,10 @@ const menuToggle=document.getElementById('menuToggle'),quickMenu=document.getEle
 const categories=['Semua','Malaysia','EPL','UCL','Antarabangsa'];
 let active='Semua';
 const $=id=>document.getElementById(id);
+const MONTHS={jan:0,feb:1,mac:2,apr:3,mei:4,jun:5,jul:6,ogo:7,ogos:7,sep:8,okt:9,nov:10,dis:11};
+function newsDay(d){const m=/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec(String(d||'').trim());if(!m)return null;const mo=MONTHS[m[2].toLowerCase()];return mo===undefined?null:Date.UTC(+m[3],mo,+m[1])}
+function isFresh(n){const day=newsDay(n.date);if(day===null)return false;const now=new Date(Date.now()+8*3600000);const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());return today-day<=86400000&&today>=day}
+const articleURL=id=>location.origin+location.pathname+'#berita-'+id;
 const catSlug=c=>({'Malaysia':'malaysia','EPL':'epl','UCL':'ucl','Antarabangsa':'intl'})[c]||'other';
 function artFor(n,priority=false,context='card'){
  const art=document.createElement('div');art.className='art '+n.theme+' cat-'+catSlug(n.category);
@@ -92,7 +96,8 @@ function storyFor(n,featured=false){
  const body=document.createElement('div');body.className='body';const cat=safeText('span',n.category);cat.className='cat';
  const title=safeText('h2',n.title),summary=safeText('p',n.summary);const meta=document.createElement('div');meta.className='meta';
  const button=safeText('button','BACA →');button.type='button';button.className='pill';button.dataset.id=String(n.id);button.setAttribute('aria-label','Baca: '+n.title);button.addEventListener('click',()=>openArticle(n.id));
- meta.append(safeText('span',n.date),button);const source=safeText('div','Sumber: '+(n.source||'Bernama · RTM'));source.className='source';body.append(cat,title,summary,meta,source);
+ const date=safeText('span',n.date);if(isFresh(n)){const badge=safeText('b','BARU');badge.className='fresh-badge';date.prepend(badge,' ')}
+ meta.append(date,button);const source=safeText('div','Sumber: '+(n.source||'Bernama · RTM'));source.className='source';body.append(cat,title,summary,meta,source);
  if(n.id===1){const credit=safeText('div','Gambar hiasan penyokong Malaysia (2017) · ');credit.className='photo-credit';const link=safeText('a','Qaedi Shamsuddin / CC BY 2.0');link.href='https://commons.wikimedia.org/wiki/File:Malaysia_fans_waving_flag.jpg';link.target='_blank';link.rel='noopener noreferrer';credit.append(link);body.append(credit)}
  card.append(body);return card;
 }
@@ -127,22 +132,43 @@ function renderLead(){
  $('headlineBriefs').replaceChildren(...published.slice(0,3).map((n,i)=>{const row=document.createElement('div');row.className='brief-item';const index=safeText('span',String(i+1).padStart(2,'0'));index.className='brief-index';const b=safeText('button',n.title);b.type='button';b.append(safeText('small',n.category+' · '+n.date));b.addEventListener('click',()=>openArticle(n.id));row.append(index,b);return row}));
 }
 let articleTrigger;
-function openArticle(id){
- const n=news.find(x=>x.id===id);if(!n)return;articleTrigger=document.activeElement;
+function openArticle(id,fromHistory=false){
+ const n=news.find(x=>x.id===id);if(!n)return;if(!$('modal').classList.contains('open'))articleTrigger=document.activeElement;
+ if(!fromHistory&&location.hash!=='#berita-'+id)history.pushState({article:id,depth:(history.state?.article?history.state.depth:0)+1},'','#berita-'+id);
+ document.title=n.title+' | plus+ Football';$('shareStatus').textContent='';
+ $('shareArticle').onclick=()=>shareArticle(n);$('whatsappArticle').href='https://wa.me/?text='+encodeURIComponent(n.title+' '+articleURL(n.id));
  $('modalCat').textContent=n.category;$('modalTitle').textContent=n.title;$('modalMeta').textContent=n.date;$('articleNotice').hidden=!!n.verified;
  const media=$('modalMedia');media.replaceChildren();media.hidden=true;
  if(n.image){const figure=document.createElement('figure');figure.className='modal-photo';figure.append(artFor(n,false,'modal'));if(n.photo)figure.append(photoCredit(n));media.append(figure);media.hidden=false;}
  $('modalText').replaceChildren(...n.content.map(text=>{const p=document.createElement('p');const match=text.match(/^(.*?): (https:\/\/\S+)$/);if(match){const a=safeText('a',match[1]+' ↗');a.href=match[2];a.target='_blank';a.rel='noopener noreferrer';p.append(a)}else p.textContent=text;return p}));
+ renderRelated(n);$('modal').scrollTop=0;
  $('modal').classList.add('open');document.body.style.overflow='hidden';$('main').inert=true;document.querySelector('.top').inert=true;$('close').focus();
 }
+const BASE_TITLE=document.title;
+async function shareArticle(n){
+ const url=articleURL(n.id);
+ try{if(navigator.share){await navigator.share({title:n.title,text:n.summary,url});return}
+  await navigator.clipboard.writeText(url);$('shareStatus').textContent='Pautan disalin ✓';}
+ catch(e){if(e?.name!=='AbortError')$('shareStatus').textContent='Salin pautan: '+url}
+}
+function renderRelated(n){
+ const pool=news.filter(x=>x.verified&&x.id!==n.id);
+ const picks=[...pool.filter(x=>x.category===n.category),...pool.filter(x=>x.category!==n.category)].slice(0,3);
+ $('relatedList').replaceChildren(...picks.map(x=>{const b=document.createElement('button');b.type='button';b.className='related-item cat-'+catSlug(x.category);b.append(safeText('small',x.category+' · '+x.date),safeText('strong',x.title));b.addEventListener('click',()=>openArticle(x.id));return b}));
+ $('modalRelated').hidden=!picks.length;
+}
+function requestClose(){
+ if(history.state?.article)history.go(-history.state.depth);
+ else{history.replaceState(null,'','#berita');closeArticle()}
+}
 function closeArticle(){
- if(!$('modal').classList.contains('open'))return;
+ if(!$('modal').classList.contains('open'))return;document.title=BASE_TITLE;
  $('modal').classList.remove('open');document.body.style.overflow='';$('main').inert=false;document.querySelector('.top').inert=false;if(articleTrigger?.isConnected)articleTrigger.focus();
 }
-$('close').onclick=closeArticle;
-$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeArticle()});
+$('close').onclick=requestClose;
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))requestClose()});
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape')closeArticle();
+ if(e.key==='Escape'&&$('modal').classList.contains('open'))requestClose();
  if(e.key==='Tab'&&$('modal').classList.contains('open')){
   const items=[...$('modal').querySelectorAll('button,a[href]')];const first=items[0],last=items.at(-1);
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
@@ -152,8 +178,15 @@ $('search').addEventListener('input',()=>{shown=PAGE_SIZE;renderArticles()});
 $('loadMore').addEventListener('click',()=>{const first=shown;shown+=PAGE_SIZE;renderArticles();$('articles').children[first]?.querySelector('button')?.focus({preventScroll:true})});
 document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();chooseCategory(a.dataset.nav)}));
 document.querySelectorAll('a[href^="#"]').forEach(a=>{if(a.dataset.nav||a.classList.contains('skip-link'))return;a.addEventListener('click',e=>{const id=a.hash.slice(1);if(!views.includes(id))return;e.preventDefault();if(location.hash!==a.hash)location.hash=id;showView(id);closeQuickMenu()})});
-window.addEventListener('hashchange',()=>showView(location.hash.slice(1)));
-$('year').textContent=new Date().getFullYear();renderLead();renderFilters();renderArticles();showLeague('msl');showView(location.hash.slice(1));
+const visibleView=()=>views.find(v=>!$(v).hidden);
+function route(){
+ const hash=location.hash.slice(1),m=/^berita-(\d+)$/.exec(hash);
+ if(m){if(visibleView()!=='berita')showView('berita');openArticle(Number(m[1]),true);return}
+ if($('modal').classList.contains('open')){closeArticle();if((views.includes(hash)?hash:'berita')===visibleView())return}
+ showView(hash);
+}
+window.addEventListener('hashchange',route);
+$('year').textContent=new Date().getFullYear();renderLead();renderFilters();renderArticles();showLeague('msl');showView(location.hash.slice(1));{const m=/^#berita-(\d+)$/.exec(location.hash);if(m&&news.some(n=>n.id===Number(m[1]))){history.replaceState(null,'','#berita');openArticle(Number(m[1]))}}
 
 // Match data is never presented from the service-worker offline cache. Also
 // invalidate the page's short-lived memory cache and in-flight render tokens.

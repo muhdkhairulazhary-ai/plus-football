@@ -128,14 +128,13 @@
 <section class="intel-section" aria-labelledby="intelTitle"><div class="section-heading"><div><span class="eyebrow">DATA LIGA</span><h2 id="intelTitle" class="section-title">Analisis Liga</h2></div><select id="intelLeague" aria-label="Liga untuk analisis"><option value="msl">Liga Super</option><option value="epl">EPL</option><option value="ucl">UCL</option></select></div><p id="intelSource" class="standings-note"></p><div class="intel-grid"><article class="intel-card"><h3>Ranking Prestasi</h3><p class="standings-note">5 teratas ikut purata mata setiap perlawanan.</p><div id="intelRanking"></div><a href="#kedudukan" class="intel-more">Lihat kedudukan →</a></article><article class="intel-card"><h3>Perbandingan Pasukan</h3><div class="intel-selects"><label>Kelab pertama<select id="intelHome"></select></label><label>Kelab kedua<select id="intelAway"></select></label></div><div id="intelComparison" aria-live="polite"></div></article></div></section>
 </section>
 <section id="skor" class="page-panel">
-<div class="mc-heading"><div><span class="eyebrow">PLUS+ FOOTBALL · MATCHDAY</span><h2 class="section-title">SKOR <span>PERLAWANAN</span></h2></div><span class="mc-coverage">DATA TERHAD</span></div>
-<p class="panel-intro">Perlawanan pilihan anda, dalam waktu Malaysia. Sampel percuma mungkin lewat atau tidak lengkap; bukan feed langsung masa nyata.</p>
+<div class="mc-heading"><div><span class="eyebrow">KEPUTUSAN · JADUAL</span><h2 class="section-title">SKOR <span>PERLAWANAN</span></h2></div></div>
+<p class="panel-intro">Keputusan dan jadual perlawanan, dalam waktu Malaysia.</p>
 <div class="mc-shell">
-<div class="mc-toolbar"><div class="mc-date-control"><label for="matchDate">Tarikh perlawanan · MYT</label><div class="mc-date-row"><button type="button" id="matchPrev" aria-label="Hari sebelumnya">←</button><input type="date" id="matchDate"><button type="button" id="matchNext" aria-label="Hari berikutnya">→</button><button type="button" id="matchToday">HARI INI</button></div></div><div class="mc-source-control"><label for="matchSource">Sumber data</label><select id="matchSource"><option value="sports">TheSportsDB · sampel percuma</option><option value="api">API-Football · semakan manual</option></select></div></div>
+<div class="mc-toolbar"><div class="mc-date-control"><label for="matchDate">Tarikh</label><div class="mc-date-row"><button type="button" id="matchPrev" aria-label="Hari sebelumnya">←</button><input type="date" id="matchDate"><button type="button" id="matchNext" aria-label="Hari berikutnya">→</button><button type="button" id="matchToday">HARI INI</button></div></div><div class="mc-source-control"><label for="matchSource">Sumber data</label><select id="matchSource"><option value="sports">TheSportsDB · sampel percuma</option><option value="api">API-Football · semakan manual</option></select></div></div>
 <div class="mc-leagues standings-tabs" role="group" aria-label="Liga untuk skor"><button type="button" aria-pressed="false" data-score="4328">EPL</button><button type="button" aria-pressed="false" data-score="4480">UCL</button><button type="button" aria-pressed="false" data-score="4792">LIGA SUPER</button></div>
-<div class="mc-result-bar"><p id="matchSummary" role="status" aria-live="polite">Pilih liga untuk menyemak sampel perlawanan.</p><button type="button" id="matchRefresh" class="mc-refresh">SEMAK SEMULA ↻</button></div>
+<div class="mc-result-bar"><p id="matchSummary" role="status" aria-live="polite">Pilih liga.</p><button type="button" id="matchRefresh" class="mc-refresh">MUAT SEMULA ↻</button></div>
 <div id="scoreContent" class="standings-content" aria-live="polite">Data dimuatkan apabila Match Centre dibuka.</div>
-<p class="standings-note">Tarikh menapis sampel TheSportsDB yang sudah dimuatkan, tanpa panggilan API tambahan. Tiada rekod tidak bermaksud tiada perlawanan. Kedudukan liga kekal dalam panel Standings.</p>
 <details class="free-api-panel">
 <summary>Semak tarikh · API-Football <span aria-hidden="true">＋</span>
 </summary>
@@ -149,7 +148,7 @@
 <div id="apiMatchResults" aria-live="polite">
 </div>
 </details>
-<p class="standings-note">Sumber TheSportsDB (API percuma). Keputusan mungkin lewat; setiap permintaan liga hanya mengembalikan sebahagian kecil perlawanan. Bukan skor langsung masa nyata.</p>
+<p class="standings-note">Skor mungkin lewat beberapa minit. Untuk keputusan rasmi, rujuk laman liga.</p>
 </div>
 </section>
 <section id="perlawanan" class="page-panel">

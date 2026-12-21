@@ -71,7 +71,7 @@
   }
   const mslSnapshot=D.malaysiaMatches().map(m=>[m.date,D.timeMY(m.kickoff).slice(0,5),m.home,m.away,m.homeScore,m.awayScore]);
   function renderMslStrip(rows){
-    status.textContent='Jadual MFL / keputusan disemak 29 Nov 2026 · bukan LIVE';
+    status.textContent='Sumber: jadual & keputusan MFL';
     for(const r of rows){const [date,time,a,b,x,y]=r;const card=make('a',undefined,'strip-card');card.href="https://files.malaysianfootballleague.com/wp-content/uploads/2026/11/JADUAL-PERLAWANAN-UNIFI-LIGA-SUPER-2026-2027-LS1-LS22-KEMASKINI-19112026.pdf";card.target='_blank';card.rel='noopener noreferrer';card.append(make('small',date+' · '+(x!==null?'TAMAT (snapshot)':time+' MYT · jadual / status belum disahkan')));for(const [name,score] of [[a,x],[b,y]]){const row=make('div');row.append(make('strong',name),make('b',score===null?'—':score));card.append(row)}strip.append(card)}
   }
   const tableIds={msl:'4792',epl:'4328',ucl:'4480'};

@@ -24,3 +24,12 @@ test('licensed archive photos are local WebP with alt text, licence, source and 
   for(const path of [credit.localPath,credit.responsivePath]){const bytes=await readFile(new URL('../'+path,import.meta.url));assert.equal(bytes.subarray(0,4).toString(),'RIFF');assert.equal(bytes.subarray(8,12).toString(),'WEBP')}
  }
 });
+test('share previews use an absolute 1200x630 image that exists locally',async()=>{
+ const m=html.match(/property="og:image" content="https:\/\/plusfootball\.pages\.dev\/([^"]+)"/);assert(m,'og:image');
+ const b=await readFile(new URL('../'+m[1],import.meta.url));assert.equal(b.readUInt32BE(16),1200);assert.equal(b.readUInt32BE(20),630);
+ for(const p of ['og:title','og:description','og:url'])assert(html.includes(`property="${p}"`),p);
+ assert(html.includes('name="twitter:card" content="summary_large_image"'));
+});
+test('featured story is drawn from the newest articles, not an old photo story',()=>{
+ assert.match(js,/const featured=published\.slice\(0,5\)\.find\(n=>n\.image\)\|\|latest/);
+});

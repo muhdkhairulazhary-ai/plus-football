@@ -115,7 +115,7 @@ function showView(id){
  window.scrollTo({top:0,behavior:'auto'});
 }
 function renderLead(){
- const published=news.filter(n=>n.verified);const latest=published[0];const featured=published.find(n=>n.image)||latest;
+ const published=news.filter(n=>n.verified);const latest=published[0];const featured=published.slice(0,5).find(n=>n.image)||latest;
  $('featuredStory').replaceChildren(storyFor(featured,true));
  $('editionDate').textContent='KEMAS KINI · '+latest.date.toUpperCase();
  $('breakingStory').textContent=latest.title+' · '+latest.date;
